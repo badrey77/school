@@ -2,6 +2,7 @@ from functools import wraps
 
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.utils.translation import gettext as _
 
 
 def role_required(*roles):
@@ -12,7 +13,7 @@ def role_required(*roles):
         @login_required
         def wrapped(request, *args, **kwargs):
             if request.user.role not in roles and not request.user.is_superuser:
-                raise PermissionDenied("Vous n'avez pas les droits pour accéder à cette page.")
+                raise PermissionDenied(_("Vous n'avez pas les droits pour accéder à cette page."))
             return view_func(request, *args, **kwargs)
 
         return wrapped

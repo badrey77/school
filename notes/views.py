@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 
 from comptes.decorators import enseignant_required
 from eleves.models import Eleve
@@ -39,7 +40,7 @@ def ajouter_evaluation(request):
         form = EvaluationForm(request.POST, enseignant=enseignant)
         if form.is_valid():
             evaluation = form.save()
-            messages.success(request, "Évaluation créée avec succès.")
+            messages.success(request, _("Évaluation créée avec succès."))
             return redirect("notes:saisir_notes", evaluation_id=evaluation.pk)
     else:
         form = EvaluationForm(enseignant=enseignant)
@@ -56,7 +57,7 @@ def saisir_notes(request, evaluation_id):
         evaluation.matiere not in enseignant.matieres.all()
         or evaluation.classe not in enseignant.classes.all()
     ):
-        raise PermissionDenied("Vous n'êtes pas assigné à cette classe/matière.")
+        raise PermissionDenied(_("Vous n'êtes pas assigné à cette classe/matière."))
 
     eleves = Eleve.objects.filter(classe=evaluation.classe, statut=Eleve.Statut.ACTIF).order_by(
         "nom", "prenom"
@@ -79,7 +80,7 @@ def saisir_notes(request, evaluation_id):
                 if valeur < 0 or valeur > 20:
                     raise InvalidOperation
             except InvalidOperation:
-                erreurs.append(f"Note invalide pour {eleve}.")
+                erreurs.append(_("Note invalide pour %(eleve)s.") % {"eleve": eleve})
                 continue
             Note.objects.update_or_create(
                 eleve=eleve, evaluation=evaluation, defaults={"valeur": valeur}
@@ -88,7 +89,7 @@ def saisir_notes(request, evaluation_id):
             for erreur in erreurs:
                 messages.error(request, erreur)
         else:
-            messages.success(request, "Notes enregistrées avec succès.")
+            messages.success(request, _("Notes enregistrées avec succès."))
             return redirect("notes:liste_evaluations")
 
     lignes = [
@@ -118,7 +119,7 @@ def bulletin_pdf(request, eleve_id, trimestre):
         raise PermissionDenied
 
     if trimestre not in dict(Evaluation.Trimestre.choices):
-        raise PermissionDenied("Trimestre invalide.")
+        raise PermissionDenied(_("Trimestre invalide."))
 
     bulletin = calculer_bulletin(eleve, trimestre)
     buffer = generer_bulletin_pdf(bulletin)

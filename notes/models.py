@@ -2,50 +2,64 @@ from decimal import Decimal
 
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Evaluation(models.Model):
     class Type(models.TextChoices):
-        DEVOIR = "devoir", "Devoir"
-        CONTROLE = "controle", "Contrôle"
-        EXAMEN = "examen", "Examen"
+        DEVOIR = "devoir", _("Devoir")
+        CONTROLE = "controle", _("Contrôle")
+        EXAMEN = "examen", _("Examen")
 
     class Trimestre(models.TextChoices):
-        T1 = "T1", "Trimestre 1"
-        T2 = "T2", "Trimestre 2"
-        T3 = "T3", "Trimestre 3"
+        T1 = "T1", _("Trimestre 1")
+        T2 = "T2", _("Trimestre 2")
+        T3 = "T3", _("Trimestre 3")
 
     matiere = models.ForeignKey(
-        "scolarite.Matiere", on_delete=models.CASCADE, related_name="evaluations"
+        "scolarite.Matiere", on_delete=models.CASCADE, related_name="evaluations",
+        verbose_name=_("matière"),
     )
     classe = models.ForeignKey(
-        "scolarite.Classe", on_delete=models.CASCADE, related_name="evaluations"
+        "scolarite.Classe", on_delete=models.CASCADE, related_name="evaluations",
+        verbose_name=_("classe"),
     )
-    type = models.CharField(max_length=20, choices=Type.choices)
-    date = models.DateField()
-    trimestre = models.CharField(max_length=2, choices=Trimestre.choices)
+    type = models.CharField(max_length=20, choices=Type.choices, verbose_name=_("type"))
+    date = models.DateField(verbose_name=_("date"))
+    trimestre = models.CharField(
+        max_length=2, choices=Trimestre.choices, verbose_name=_("trimestre")
+    )
 
     class Meta:
         ordering = ["-date"]
+        verbose_name = _("évaluation")
+        verbose_name_plural = _("évaluations")
 
     def __str__(self):
         return f"{self.matiere} - {self.get_type_display()} ({self.classe}, {self.trimestre})"
 
 
 class Note(models.Model):
-    eleve = models.ForeignKey("eleves.Eleve", on_delete=models.CASCADE, related_name="notes")
-    evaluation = models.ForeignKey(Evaluation, on_delete=models.CASCADE, related_name="notes")
+    eleve = models.ForeignKey(
+        "eleves.Eleve", on_delete=models.CASCADE, related_name="notes", verbose_name=_("élève")
+    )
+    evaluation = models.ForeignKey(
+        Evaluation, on_delete=models.CASCADE, related_name="notes", verbose_name=_("évaluation")
+    )
     valeur = models.DecimalField(
         max_digits=4,
         decimal_places=2,
         validators=[MinValueValidator(Decimal("0")), MaxValueValidator(Decimal("20"))],
-        help_text="Note sur 20",
+        help_text=_("Note sur 20"),
+        verbose_name=_("valeur"),
     )
-    date_saisie = models.DateTimeField(auto_now_add=True)
+    date_saisie = models.DateTimeField(auto_now_add=True, verbose_name=_("date de saisie"))
 
     class Meta:
         unique_together = ("eleve", "evaluation")
         ordering = ["-date_saisie"]
+        verbose_name = _("note")
+        verbose_name_plural = _("notes")
 
     def __str__(self):
         return f"{self.eleve} - {self.evaluation}: {self.valeur}/20"

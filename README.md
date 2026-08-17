@@ -39,3 +39,27 @@ python manage.py runserver
 - Tableaux de bord différents selon le rôle connecté
 - Suivi des absences (élèves, enseignants, parents, administration)
 - Interface d'administration Django (`/admin/`) pour la gestion rapide des données
+- Interface multilingue français / arabe avec bascule RTL automatique (voir ci-dessous)
+
+## Internationalisation (français / arabe)
+
+L'interface est disponible en français (langue par défaut) et en arabe. Le
+sélecteur de langue est visible dans la barre de navigation (utilisateur
+connecté ou non) et s'appuie sur le mécanisme standard de Django
+(`django.middleware.locale.LocaleMiddleware` + vue `set_language`).
+
+- Quand l'arabe est sélectionné, la page bascule automatiquement en
+  `dir="rtl"` et charge la feuille de style Bootstrap RTL.
+- Les bulletins PDF (ReportLab) sont également traduits : en arabe, le texte
+  est mis en forme avec `arabic-reshaper` + `python-bidi` (ReportLab ne gère
+  pas nativement la liaison des lettres arabes ni l'algorithme bidirectionnel)
+  et rendu avec la police Amiri (`static/fonts/`, licence SIL OFL).
+- Les traductions sont stockées dans `locale/ar/LC_MESSAGES/django.po`.
+
+Après toute modification de texte traduisible, régénérer et recompiler les
+messages :
+
+```bash
+python manage.py makemessages -l ar
+python manage.py compilemessages
+```

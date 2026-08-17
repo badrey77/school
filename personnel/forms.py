@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
+from django.utils.translation import gettext_lazy as _
 
 from .models import Enseignant
 
@@ -7,13 +8,13 @@ Utilisateur = get_user_model()
 
 
 class EnseignantForm(forms.ModelForm):
-    username = forms.CharField(label="Nom d'utilisateur")
-    first_name = forms.CharField(label="Prénom")
-    last_name = forms.CharField(label="Nom")
-    email = forms.EmailField(label="Email", required=False)
+    username = forms.CharField(label=_("Nom d'utilisateur"))
+    first_name = forms.CharField(label=_("Prénom"))
+    last_name = forms.CharField(label=_("Nom"))
+    email = forms.EmailField(label=_("Email"), required=False)
     password = forms.CharField(
-        label="Mot de passe", widget=forms.PasswordInput, required=False,
-        help_text="Laisser vide pour conserver le mot de passe actuel (modification).",
+        label=_("Mot de passe"), widget=forms.PasswordInput, required=False,
+        help_text=_("Laisser vide pour conserver le mot de passe actuel (modification)."),
     )
 
     class Meta:
@@ -38,7 +39,7 @@ class EnseignantForm(forms.ModelForm):
         if self.instance and self.instance.pk:
             qs = qs.exclude(pk=self.instance.utilisateur_id)
         if qs.exists():
-            raise forms.ValidationError("Ce nom d'utilisateur est déjà pris.")
+            raise forms.ValidationError(_("Ce nom d'utilisateur est déjà pris."))
         return username
 
     def save(self, commit=True):

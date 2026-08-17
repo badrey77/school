@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
+from django.utils.translation import gettext_lazy as _
 
 from .models import Absence, Eleve
 
@@ -7,12 +8,12 @@ Utilisateur = get_user_model()
 
 
 class EleveForm(forms.ModelForm):
-    username = forms.CharField(label="Nom d'utilisateur")
+    username = forms.CharField(label=_("Nom d'utilisateur"))
     password = forms.CharField(
-        label="Mot de passe", widget=forms.PasswordInput, required=False,
-        help_text="Laisser vide pour conserver le mot de passe actuel (modification).",
+        label=_("Mot de passe"), widget=forms.PasswordInput, required=False,
+        help_text=_("Laisser vide pour conserver le mot de passe actuel (modification)."),
     )
-    email = forms.EmailField(label="Email", required=False)
+    email = forms.EmailField(label=_("Email"), required=False)
 
     class Meta:
         model = Eleve
@@ -43,7 +44,7 @@ class EleveForm(forms.ModelForm):
         if self.instance and self.instance.pk:
             qs = qs.exclude(pk=self.instance.utilisateur_id)
         if qs.exists():
-            raise forms.ValidationError("Ce nom d'utilisateur est déjà pris.")
+            raise forms.ValidationError(_("Ce nom d'utilisateur est déjà pris."))
         return username
 
     def save(self, commit=True):

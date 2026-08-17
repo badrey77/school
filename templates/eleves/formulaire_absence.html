@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
-{% block titre %}Signaler une absence{% endblock %}
+{% load crispy_forms_tags i18n %}
+{% block titre %}{% trans "Signaler une absence" %}{% endblock %}
 {% block content %}
-<h2 class="mb-4">Signaler une absence</h2>
+<h2 class="mb-4">{% trans "Signaler une absence" %}</h2>
 <div class="card p-4" style="max-width: 600px;">
     <form method="post">
         {% csrf_token %}
         {{ form|crispy }}
-        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
-        <a href="{% url 'eleves:liste_absences' %}" class="btn btn-outline-secondary mt-2">Annuler</a>
+        <button type="submit" class="btn btn-primary mt-2">{% trans "Enregistrer" %}</button>
+        <a href="{% url 'eleves:liste_absences' %}" class="btn btn-outline-secondary mt-2">{% trans "Annuler" %}</a>
     </form>
 </div>
 {% endblock %}

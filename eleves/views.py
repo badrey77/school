@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from comptes.decorators import admin_required
 from notes.models import calculer_bulletin
@@ -58,11 +59,11 @@ def ajouter_eleve(request):
         form = EleveForm(request.POST)
         if form.is_valid():
             eleve = form.save()
-            messages.success(request, f"Élève {eleve} ajouté avec succès.")
+            messages.success(request, _("Élève %(eleve)s ajouté avec succès.") % {"eleve": eleve})
             return redirect("eleves:liste")
     else:
         form = EleveForm()
-    return render(request, "eleves/formulaire.html", {"form": form, "titre": "Ajouter un élève"})
+    return render(request, "eleves/formulaire.html", {"form": form, "titre": _("Ajouter un élève")})
 
 
 @admin_required
@@ -72,11 +73,11 @@ def modifier_eleve(request, pk):
         form = EleveForm(request.POST, instance=eleve)
         if form.is_valid():
             form.save()
-            messages.success(request, "Élève modifié avec succès.")
+            messages.success(request, _("Élève modifié avec succès."))
             return redirect("eleves:liste")
     else:
         form = EleveForm(instance=eleve)
-    return render(request, "eleves/formulaire.html", {"form": form, "titre": "Modifier l'élève"})
+    return render(request, "eleves/formulaire.html", {"form": form, "titre": _("Modifier l'élève")})
 
 
 @admin_required
@@ -84,7 +85,7 @@ def supprimer_eleve(request, pk):
     eleve = get_object_or_404(Eleve, pk=pk)
     if request.method == "POST":
         eleve.utilisateur.delete()
-        messages.success(request, "Élève supprimé.")
+        messages.success(request, _("Élève supprimé."))
         return redirect("eleves:liste")
     return render(request, "eleves/confirmer_suppression.html", {"eleve": eleve})
 
@@ -113,7 +114,7 @@ def ajouter_absence(request):
         form = AbsenceForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Absence enregistrée.")
+            messages.success(request, _("Absence enregistrée."))
             return redirect("eleves:liste_absences")
     else:
         form = AbsenceForm()

@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block titre %}Saisie des notes{% endblock %}
+{% load i18n %}
+{% block titre %}{% trans "Saisie des notes" %}{% endblock %}
 {% block content %}
-<h2 class="mb-1">Saisie des notes</h2>
-<p class="text-muted">{{ evaluation.matiere }} — {{ evaluation.classe }} — {{ evaluation.get_type_display }} du {{ evaluation.date }} ({{ evaluation.trimestre }})</p>
+<h2 class="mb-1">{% trans "Saisie des notes" %}</h2>
+<p class="text-muted">{{ evaluation.matiere }} — {{ evaluation.classe }} — {{ evaluation.get_type_display }} {% blocktrans with date=evaluation.date %}du {{ date }}{% endblocktrans %} ({{ evaluation.trimestre }})</p>
 
 <div class="card p-4">
     <form method="post">
         {% csrf_token %}
         <table class="table">
-            <thead><tr><th>Élève</th><th style="width: 150px;">Note / 20</th></tr></thead>
+            <thead><tr><th>{% trans "Élève" %}</th><th style="width: 150px;">{% trans "Note / 20" %}</th></tr></thead>
             <tbody>
             {% for ligne in lignes %}
                 <tr>
@@ -20,12 +21,12 @@
                     </td>
                 </tr>
             {% empty %}
-                <tr><td colspan="2" class="text-muted">Aucun élève actif dans cette classe.</td></tr>
+                <tr><td colspan="2" class="text-muted">{% trans "Aucun élève actif dans cette classe." %}</td></tr>
             {% endfor %}
             </tbody>
         </table>
-        <button type="submit" class="btn btn-primary">Enregistrer les notes</button>
-        <a href="{% url 'notes:liste_evaluations' %}" class="btn btn-outline-secondary">Retour</a>
+        <button type="submit" class="btn btn-primary">{% trans "Enregistrer les notes" %}</button>
+        <a href="{% url 'notes:liste_evaluations' %}" class="btn btn-outline-secondary">{% trans "Retour" %}</a>
     </form>
 </div>
 {% endblock %}

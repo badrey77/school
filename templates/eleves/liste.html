@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block titre %}Élèves{% endblock %}
+{% load i18n %}
+{% block titre %}{% trans "Élèves" %}{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Élèves</h2>
-    <a href="{% url 'eleves:ajouter' %}" class="btn btn-primary">+ Ajouter un élève</a>
+    <h2>{% trans "Élèves" %}</h2>
+    <a href="{% url 'eleves:ajouter' %}" class="btn btn-primary">+ {% trans "Ajouter un élève" %}</a>
 </div>
 <div class="card">
     <table class="table table-hover mb-0">
         <thead>
-        <tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Classe</th><th>Statut</th><th></th></tr>
+        <tr><th>{% trans "Matricule" %}</th><th>{% trans "Nom" %}</th><th>{% trans "Prénom" %}</th><th>{% trans "Classe" %}</th><th>{% trans "Statut" %}</th><th></th></tr>
         </thead>
         <tbody>
         {% for eleve in eleves %}
@@ -19,13 +20,13 @@
             <td>{{ eleve.classe|default:"—" }}</td>
             <td><span class="badge bg-secondary">{{ eleve.get_statut_display }}</span></td>
             <td class="text-end">
-                <a href="{% url 'eleves:detail' eleve.pk %}" class="btn btn-sm btn-outline-secondary">Voir</a>
-                <a href="{% url 'eleves:modifier' eleve.pk %}" class="btn btn-sm btn-outline-primary">Modifier</a>
-                <a href="{% url 'eleves:supprimer' eleve.pk %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                <a href="{% url 'eleves:detail' eleve.pk %}" class="btn btn-sm btn-outline-secondary">{% trans "Voir" %}</a>
+                <a href="{% url 'eleves:modifier' eleve.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Modifier" %}</a>
+                <a href="{% url 'eleves:supprimer' eleve.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Supprimer" %}</a>
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" class="text-muted text-center py-3">Aucun élève enregistré.</td></tr>
+        <tr><td colspan="6" class="text-muted text-center py-3">{% trans "Aucun élève enregistré." %}</td></tr>
         {% endfor %}
         </tbody>
     </table>
