@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titre %}Mon tableau de bord{% endblock %}
+{% block content %}
+<h2 class="mb-4">Bonjour {{ eleve.prenom }} 👋</h2>
+
+<div class="row g-3 mb-3">
+    {% for trimestre, moyenne in moyennes %}
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <div class="text-muted">Moyenne {{ trimestre }}</div>
+            <div class="fs-2 fw-bold text-primary">{{ moyenne|floatformat:2 }}/20</div>
+            <a href="{% url 'notes:bulletin_pdf' eleve.pk trimestre %}" class="btn btn-sm btn-outline-primary mt-2">Télécharger le bulletin</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">Aucune note enregistrée pour le moment.</div>
+    {% endfor %}
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Notes récentes</h5>
+            <table class="table table-sm">
+                <thead><tr><th>Matière</th><th>Type</th><th>Note</th></tr></thead>
+                <tbody>
+                {% for note in notes_recentes %}
+                    <tr>
+                        <td>{{ note.evaluation.matiere }}</td>
+                        <td>{{ note.evaluation.get_type_display }}</td>
+                        <td>{{ note.valeur }}/20</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3" class="text-muted">Aucune note.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Mes absences</h5>
+            <table class="table table-sm">
+                <thead><tr><th>Date</th><th>Justifiée</th></tr></thead>
+                <tbody>
+                {% for absence in absences %}
+                    <tr>
+                        <td>{{ absence.date }}</td>
+                        <td>{% if absence.justifiee %}✅{% else %}❌{% endif %}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="2" class="text-muted">Aucune absence.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

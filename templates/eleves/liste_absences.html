@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Absences{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Absences</h2>
+    {% if user.is_superuser or user.role == "admin" or user.role == "enseignant" %}
+    <a href="{% url 'eleves:ajouter_absence' %}" class="btn btn-primary">+ Signaler une absence</a>
+    {% endif %}
+</div>
+<div class="card">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>Élève</th><th>Date</th><th>Justifiée</th><th>Motif</th></tr></thead>
+        <tbody>
+        {% for absence in absences %}
+        <tr>
+            <td>{{ absence.eleve }}</td>
+            <td>{{ absence.date }}</td>
+            <td>{% if absence.justifiee %}✅{% else %}❌{% endif %}</td>
+            <td>{{ absence.motif|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted text-center py-3">Aucune absence enregistrée.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

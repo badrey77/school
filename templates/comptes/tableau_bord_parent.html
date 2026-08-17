@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord — Parent{% endblock %}
+{% block content %}
+<h2 class="mb-4">Bonjour {{ user.get_full_name|default:user.username }} 👋</h2>
+
+<div class="row g-3">
+    {% for enfant in enfants %}
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>{{ enfant.eleve }}</h5>
+            <p class="mb-1">Classe : {{ enfant.eleve.classe|default:"—" }}</p>
+            <p class="mb-1">Absences : {{ enfant.absences }}</p>
+            <p class="mb-2">Moyenne T1 : {% if enfant.moyenne_t1 %}{{ enfant.moyenne_t1|floatformat:2 }}/20{% else %}—{% endif %}</p>
+            <a href="{% url 'eleves:detail' enfant.eleve.pk %}" class="btn btn-sm btn-outline-primary">Voir le détail</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">Aucun enfant rattaché à votre compte.</div>
+    {% endfor %}
+</div>
+{% endblock %}
