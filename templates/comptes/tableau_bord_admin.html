@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% trans "Tableau de bord — Administration" %}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% trans "Tableau de bord — Administration" %}</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <div class="fs-2 fw-bold text-primary">{{ nb_eleves }}</div>
+            <div class="text-muted">{% trans "Élèves actifs" %}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <div class="fs-2 fw-bold text-primary">{{ nb_enseignants }}</div>
+            <div class="text-muted">{% trans "Enseignants" %}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <div class="fs-2 fw-bold text-primary">{{ nb_classes }}</div>
+            <div class="text-muted">{% trans "Classes" %}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card p-3">
+            <h5>{% trans "Actions rapides" %}</h5>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                <a href="{% url 'eleves:ajouter' %}" class="btn btn-outline-primary btn-sm">+ {% trans "Élève" %}</a>
+                <a href="{% url 'personnel:ajouter' %}" class="btn btn-outline-primary btn-sm">+ {% trans "Enseignant" %}</a>
+                <a href="{% url 'scolarite:ajouter_classe' %}" class="btn btn-outline-primary btn-sm">+ {% trans "Classe" %}</a>
+                <a href="{% url 'scolarite:ajouter_matiere' %}" class="btn btn-outline-primary btn-sm">+ {% trans "Matière" %}</a>
+                <a href="{% url 'notes:ajouter_evaluation' %}" class="btn btn-outline-primary btn-sm">+ {% trans "Évaluation" %}</a>
+                <a href="{% url 'eleves:ajouter_absence' %}" class="btn btn-outline-primary btn-sm">+ {% trans "Absence" %}</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>{% trans "Dernières absences" %}</h5>
+            <ul class="list-group list-group-flush">
+                {% for absence in dernieres_absences %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ absence.eleve }}</span>
+                    <span class="text-muted">{{ absence.date }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">{% trans "Aucune absence enregistrée." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

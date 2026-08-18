@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% trans "Tableau de bord — Enseignant" %}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% blocktrans with nom=user.get_full_name|default:user.username %}Bonjour {{ nom }} 👋{% endblocktrans %}</h2>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>{% trans "Mes classes" %}</h5>
+            <ul class="list-group list-group-flush">
+                {% for classe in classes %}
+                <li class="list-group-item">{{ classe }}</li>
+                {% empty %}
+                <li class="list-group-item text-muted">{% trans "Aucune classe assignée." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>{% trans "Évaluations récentes" %}</h5>
+            <ul class="list-group list-group-flush">
+                {% for evaluation in evaluations_recentes %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <a href="{% url 'notes:saisir_notes' evaluation.pk %}">{{ evaluation }}</a>
+                    <span class="text-muted">{{ evaluation.date }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">{% trans "Aucune évaluation." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 d-flex gap-2">
+    <a href="{% url 'notes:ajouter_evaluation' %}" class="btn btn-primary">+ {% trans "Nouvelle évaluation" %}</a>
+    <a href="{% url 'notes:liste_evaluations' %}" class="btn btn-outline-secondary">{% trans "Toutes mes évaluations" %}</a>
+    <a href="{% url 'eleves:ajouter_absence' %}" class="btn btn-outline-secondary">{% trans "Signaler une absence" %}</a>
+</div>
+{% endblock %}

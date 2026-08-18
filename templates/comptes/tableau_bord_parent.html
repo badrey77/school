@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% trans "Tableau de bord — Parent" %}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% blocktrans with nom=user.get_full_name|default:user.username %}Bonjour {{ nom }} 👋{% endblocktrans %}</h2>
+
+<div class="row g-3">
+    {% for enfant in enfants %}
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>{{ enfant.eleve }}</h5>
+            <p class="mb-1">{% trans "Classe" %} : {{ enfant.eleve.classe|default:"—" }}</p>
+            <p class="mb-1">{% trans "Absences" %} : {{ enfant.absences }}</p>
+            <p class="mb-2">{% trans "Moyenne T1" %} : {% if enfant.moyenne_t1 %}{{ enfant.moyenne_t1|floatformat:2 }}/20{% else %}—{% endif %}</p>
+            <a href="{% url 'eleves:detail' enfant.eleve.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Voir le détail" %}</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-muted">{% trans "Aucun enfant rattaché à votre compte." %}</div>
+    {% endfor %}
+</div>
+{% endblock %}

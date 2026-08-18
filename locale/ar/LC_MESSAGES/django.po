@@ -1,0 +1,736 @@
+# Arabic translations for the Gestion Scolaire (Système de Gestion Scolaire) project.
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-18 07:11+0000\n"
+"PO-Revision-Date: 2026-08-17 08:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Vous n'avez pas les droits pour accéder à cette page."
+msgstr "ليست لديك الصلاحية للوصول إلى هذه الصفحة."
+
+msgid "Nom d'utilisateur"
+msgstr "اسم المستخدم"
+
+msgid "Mot de passe"
+msgstr "كلمة المرور"
+
+msgid "Administrateur"
+msgstr "مدير"
+
+msgid "Enseignant"
+msgstr "معلم"
+
+msgid "Élève"
+msgstr "تلميذ"
+
+msgid "Parent"
+msgstr "ولي أمر"
+
+msgid "rôle"
+msgstr "الدور"
+
+msgid "téléphone"
+msgstr "الهاتف"
+
+msgid "date de création"
+msgstr "تاريخ الإنشاء"
+
+msgid "utilisateur"
+msgstr "مستخدم"
+
+msgid "utilisateurs"
+msgstr "المستخدمون"
+
+msgid "Laisser vide pour conserver le mot de passe actuel (modification)."
+msgstr "اتركه فارغًا للاحتفاظ بكلمة المرور الحالية (عند التعديل)."
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Ce nom d'utilisateur est déjà pris."
+msgstr "اسم المستخدم هذا مُستخدم بالفعل."
+
+msgid "Masculin"
+msgstr "ذكر"
+
+msgid "Féminin"
+msgstr "أنثى"
+
+msgid "Actif"
+msgstr "نشط"
+
+msgid "Transféré"
+msgstr "منقول"
+
+msgid "Diplômé"
+msgstr "متخرج"
+
+msgid "Abandon"
+msgstr "منقطع"
+
+msgid "matricule"
+msgstr "الرقم التعريفي"
+
+msgid "nom"
+msgstr "الاسم العائلي"
+
+msgid "prénom"
+msgstr "الاسم الشخصي"
+
+msgid "date de naissance"
+msgstr "تاريخ الميلاد"
+
+msgid "sexe"
+msgstr "الجنس"
+
+msgid "adresse"
+msgstr "العنوان"
+
+msgid "classe"
+msgstr "القسم"
+
+msgid "date d'inscription"
+msgstr "تاريخ التسجيل"
+
+msgid "statut"
+msgstr "الحالة"
+
+msgid "élève"
+msgstr "تلميذ"
+
+msgid "élèves"
+msgstr "التلاميذ"
+
+msgid "parent"
+msgstr "ولي أمر"
+
+msgid "parents"
+msgstr "أولياء الأمور"
+
+msgid "date"
+msgstr "التاريخ"
+
+msgid "justifiée"
+msgstr "مبررة"
+
+msgid "motif"
+msgstr "السبب"
+
+msgid "absence"
+msgstr "غياب"
+
+msgid "absences"
+msgstr "الغيابات"
+
+#, python-format
+msgid "Élève %(eleve)s ajouté avec succès."
+msgstr "تمت إضافة التلميذ %(eleve)s بنجاح."
+
+msgid "Ajouter un élève"
+msgstr "إضافة تلميذ"
+
+msgid "Élève modifié avec succès."
+msgstr "تم تعديل بيانات التلميذ بنجاح."
+
+msgid "Modifier l'élève"
+msgstr "تعديل بيانات التلميذ"
+
+msgid "Élève supprimé."
+msgstr "تم حذف التلميذ."
+
+msgid "Absence enregistrée."
+msgstr "تم تسجيل الغياب."
+
+msgid "Devoir"
+msgstr "واجب"
+
+msgid "Contrôle"
+msgstr "فرض"
+
+msgid "Examen"
+msgstr "امتحان"
+
+msgid "Trimestre 1"
+msgstr "الفصل الأول"
+
+msgid "Trimestre 2"
+msgstr "الفصل الثاني"
+
+msgid "Trimestre 3"
+msgstr "الفصل الثالث"
+
+msgid "matière"
+msgstr "مادة"
+
+msgid "type"
+msgstr "النوع"
+
+msgid "trimestre"
+msgstr "الفصل الدراسي"
+
+msgid "évaluation"
+msgstr "تقييم"
+
+msgid "évaluations"
+msgstr "التقييمات"
+
+msgid "Note sur 20"
+msgstr "العلامة من 20"
+
+msgid "valeur"
+msgstr "القيمة"
+
+msgid "date de saisie"
+msgstr "تاريخ الإدخال"
+
+msgid "note"
+msgstr "علامة"
+
+msgid "notes"
+msgstr "العلامات"
+
+msgid "Bulletin scolaire"
+msgstr "كشف النقاط"
+
+#, python-format
+msgid "Élève : %(nom)s %(prenom)s (%(matricule)s)"
+msgstr "التلميذ: %(nom)s %(prenom)s (%(matricule)s)"
+
+#, python-format
+msgid "Classe : %(classe)s"
+msgstr "القسم: %(classe)s"
+
+#, python-format
+msgid "Trimestre : %(trimestre)s"
+msgstr "الفصل الدراسي: %(trimestre)s"
+
+msgid "Matière"
+msgstr "المادة"
+
+msgid "Moyenne / 20"
+msgstr "المعدل / 20"
+
+msgid "Coefficient"
+msgstr "المعامل"
+
+msgid "Nb notes"
+msgstr "عدد العلامات"
+
+msgid "Aucune note enregistrée"
+msgstr "لا توجد علامات مسجلة"
+
+msgid "Non disponible"
+msgstr "غير متوفر"
+
+#, python-format
+msgid "Moyenne générale : %(moyenne)s"
+msgstr "المعدل العام: %(moyenne)s"
+
+msgid "Évaluation créée avec succès."
+msgstr "تم إنشاء التقييم بنجاح."
+
+msgid "Vous n'êtes pas assigné à cette classe/matière."
+msgstr "أنت غير مكلف بهذا القسم/هذه المادة."
+
+#, python-format
+msgid "Note invalide pour %(eleve)s."
+msgstr "علامة غير صالحة للتلميذ %(eleve)s."
+
+msgid "Notes enregistrées avec succès."
+msgstr "تم تسجيل العلامات بنجاح."
+
+msgid "Trimestre invalide."
+msgstr "فصل دراسي غير صالح."
+
+msgid "Prénom"
+msgstr "الاسم الشخصي"
+
+msgid "Nom"
+msgstr "الاسم العائلي"
+
+msgid "matières"
+msgstr "المواد"
+
+msgid "classes"
+msgstr "الأقسام"
+
+msgid "enseignant"
+msgstr "معلم"
+
+msgid "enseignants"
+msgstr "المعلمون"
+
+#, python-format
+msgid "Enseignant %(enseignant)s ajouté avec succès."
+msgstr "تمت إضافة المعلم %(enseignant)s بنجاح."
+
+msgid "Ajouter un enseignant"
+msgstr "إضافة معلم"
+
+msgid "Enseignant modifié avec succès."
+msgstr "تم تعديل بيانات المعلم بنجاح."
+
+msgid "Modifier l'enseignant"
+msgstr "تعديل بيانات المعلم"
+
+msgid "Enseignant supprimé."
+msgstr "تم حذف المعلم."
+
+msgid "La date de fin doit être postérieure à la date de début."
+msgstr "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء."
+
+msgid "ex: \"2026-2027\""
+msgstr "مثال: \"2026-2027\""
+
+msgid "libellé"
+msgstr "المسمى"
+
+msgid "date de début"
+msgstr "تاريخ البدء"
+
+msgid "date de fin"
+msgstr "تاريخ الانتهاء"
+
+msgid "année active"
+msgstr "نشطة"
+
+msgid "année scolaire"
+msgstr "السنة الدراسية"
+
+msgid "années scolaires"
+msgstr "السنوات الدراسية"
+
+msgid "Collège"
+msgstr "إعدادية"
+
+msgid "Lycée"
+msgstr "ثانوية"
+
+msgid "niveau"
+msgstr "المستوى"
+
+msgid "coefficient"
+msgstr "المعامل"
+
+msgid "Lundi"
+msgstr "الاثنين"
+
+msgid "Mardi"
+msgstr "الثلاثاء"
+
+msgid "Mercredi"
+msgstr "الأربعاء"
+
+msgid "Jeudi"
+msgstr "الخميس"
+
+msgid "Vendredi"
+msgstr "الجمعة"
+
+msgid "Samedi"
+msgstr "السبت"
+
+msgid "jour"
+msgstr "اليوم"
+
+msgid "heure de début"
+msgstr "وقت البدء"
+
+msgid "heure de fin"
+msgstr "وقت الانتهاء"
+
+msgid "créneau d'emploi du temps"
+msgstr "حصة في الجدول الزمني"
+
+msgid "emplois du temps"
+msgstr "الجداول الزمنية"
+
+msgid "Année scolaire ajoutée avec succès."
+msgstr "تمت إضافة السنة الدراسية بنجاح."
+
+msgid "Ajouter une année scolaire"
+msgstr "إضافة سنة دراسية"
+
+msgid "Année scolaire modifiée avec succès."
+msgstr "تم تعديل السنة الدراسية بنجاح."
+
+msgid "Modifier l'année scolaire"
+msgstr "تعديل السنة الدراسية"
+
+#, python-format
+msgid "L'année scolaire %(annee)s est maintenant active."
+msgstr "أصبحت السنة الدراسية %(annee)s نشطة الآن."
+
+msgid "Année scolaire supprimée."
+msgstr "تم حذف السنة الدراسية."
+
+#, python-format
+msgid ""
+"Impossible de supprimer %(annee)s : des classes lui sont encore rattachées."
+msgstr "تعذر حذف %(annee)s: لا تزال هناك أقسام مرتبطة بها."
+
+msgid "Classe ajoutée avec succès."
+msgstr "تمت إضافة القسم بنجاح."
+
+msgid "Ajouter une classe"
+msgstr "إضافة قسم"
+
+msgid "Classe modifiée avec succès."
+msgstr "تم تعديل القسم بنجاح."
+
+msgid "Modifier la classe"
+msgstr "تعديل القسم"
+
+msgid "Classe supprimée."
+msgstr "تم حذف القسم."
+
+msgid "Matière ajoutée avec succès."
+msgstr "تمت إضافة المادة بنجاح."
+
+msgid "Ajouter une matière"
+msgstr "إضافة مادة"
+
+msgid "Matière modifiée avec succès."
+msgstr "تم تعديل المادة بنجاح."
+
+msgid "Modifier la matière"
+msgstr "تعديل المادة"
+
+msgid "Matière supprimée."
+msgstr "تم حذف المادة."
+
+msgid "Créneau ajouté avec succès."
+msgstr "تمت إضافة الحصة بنجاح."
+
+msgid "Ajouter un créneau"
+msgstr "إضافة حصة"
+
+msgid "Créneau supprimé."
+msgstr "تم حذف الحصة."
+
+msgid "créneau"
+msgstr "حصة"
+
+msgid "Gestion Scolaire"
+msgstr "إدارة المدرسة"
+
+msgid "Tableau de bord"
+msgstr "لوحة القيادة"
+
+msgid "Élèves"
+msgstr "التلاميذ"
+
+msgid "Enseignants"
+msgstr "المعلمون"
+
+msgid "Années scolaires"
+msgstr "السنوات الدراسية"
+
+msgid "Classes"
+msgstr "الأقسام"
+
+msgid "Matières"
+msgstr "المواد"
+
+msgid "Emplois du temps"
+msgstr "الجداول الزمنية"
+
+msgid "Évaluations"
+msgstr "التقييمات"
+
+msgid "Absences"
+msgstr "الغيابات"
+
+msgid "Admin"
+msgstr "الإدارة"
+
+msgid "Nouvelle évaluation"
+msgstr "تقييم جديد"
+
+msgid "Mes absences"
+msgstr "غياباتي"
+
+msgid "Langue"
+msgstr "اللغة"
+
+msgid "Déconnexion"
+msgstr "تسجيل الخروج"
+
+msgid "Connexion"
+msgstr "تسجيل الدخول"
+
+msgid "Connectez-vous à votre espace"
+msgstr "سجّل الدخول إلى فضائك الخاص"
+
+msgid "Se connecter"
+msgstr "تسجيل الدخول"
+
+msgid "Tableau de bord — Administration"
+msgstr "لوحة القيادة — الإدارة"
+
+msgid "Élèves actifs"
+msgstr "التلاميذ النشطون"
+
+msgid "Actions rapides"
+msgstr "إجراءات سريعة"
+
+msgid "Classe"
+msgstr "القسم"
+
+msgid "Évaluation"
+msgstr "تقييم"
+
+msgid "Absence"
+msgstr "غياب"
+
+msgid "Dernières absences"
+msgstr "آخر الغيابات"
+
+msgid "Aucune absence enregistrée."
+msgstr "لا يوجد غياب مسجل."
+
+msgid "Mon tableau de bord"
+msgstr "لوحة القيادة الخاصة بي"
+
+#, python-format
+msgid "Bonjour %(prenom)s 👋"
+msgstr "مرحبًا %(prenom)s 👋"
+
+#, python-format
+msgid "Moyenne %(trimestre)s"
+msgstr "معدل %(trimestre)s"
+
+msgid "Télécharger le bulletin"
+msgstr "تحميل كشف النقاط"
+
+msgid "Aucune note enregistrée pour le moment."
+msgstr "لا توجد علامات مسجلة حتى الآن."
+
+msgid "Notes récentes"
+msgstr "آخر العلامات"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Note"
+msgstr "العلامة"
+
+msgid "Aucune note."
+msgstr "لا توجد علامة."
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Justifiée"
+msgstr "مبررة"
+
+msgid "Aucune absence."
+msgstr "لا يوجد غياب."
+
+msgid "Tableau de bord — Enseignant"
+msgstr "لوحة القيادة — المعلم"
+
+#, python-format
+msgid "Bonjour %(nom)s 👋"
+msgstr "مرحبًا %(nom)s 👋"
+
+msgid "Mes classes"
+msgstr "أقسامي"
+
+msgid "Aucune classe assignée."
+msgstr "لا يوجد قسم مُسند."
+
+msgid "Évaluations récentes"
+msgstr "آخر التقييمات"
+
+msgid "Aucune évaluation."
+msgstr "لا يوجد تقييم."
+
+msgid "Toutes mes évaluations"
+msgstr "جميع تقييماتي"
+
+msgid "Signaler une absence"
+msgstr "تسجيل غياب"
+
+msgid "Tableau de bord — Parent"
+msgstr "لوحة القيادة — ولي الأمر"
+
+msgid "Moyenne T1"
+msgstr "معدل الفصل الأول"
+
+msgid "Voir le détail"
+msgstr "عرض التفاصيل"
+
+msgid "Aucun enfant rattaché à votre compte."
+msgstr "لا يوجد طفل مرتبط بحسابك."
+
+msgid "Confirmer la suppression"
+msgstr "تأكيد الحذف"
+
+#, python-format
+msgid "Supprimer %(eleve_nom)s ?"
+msgstr "هل تريد حذف %(eleve_nom)s؟"
+
+msgid ""
+"Cette action est irréversible et supprimera également le compte utilisateur "
+"associé."
+msgstr ""
+"هذا الإجراء نهائي ولا يمكن التراجع عنه، وسيؤدي أيضًا إلى حذف حساب المستخدم "
+"المرتبط."
+
+msgid "Annuler"
+msgstr "إلغاء"
+
+msgid "Aucune classe"
+msgstr "لا يوجد قسم"
+
+#, python-format
+msgid "Matricule %(matricule)s"
+msgstr "الرقم التعريفي %(matricule)s"
+
+msgid "Bulletin PDF"
+msgstr "كشف النقاط PDF"
+
+msgid "Motif"
+msgstr "السبب"
+
+msgid "Enregistrer"
+msgstr "حفظ"
+
+msgid "Matricule"
+msgstr "الرقم التعريفي"
+
+msgid "Statut"
+msgstr "الحالة"
+
+msgid "Voir"
+msgstr "عرض"
+
+msgid "Modifier"
+msgstr "تعديل"
+
+msgid "Supprimer"
+msgstr "حذف"
+
+msgid "Aucun élève enregistré."
+msgstr "لا يوجد تلميذ مسجل."
+
+msgid "Créer et saisir les notes"
+msgstr "إنشاء وإدخال العلامات"
+
+msgid "Trimestre"
+msgstr "الفصل الدراسي"
+
+msgid "Saisir les notes"
+msgstr "إدخال العلامات"
+
+msgid "Aucune évaluation enregistrée."
+msgstr "لا يوجد تقييم مسجل."
+
+msgid "Saisie des notes"
+msgstr "إدخال العلامات"
+
+#, python-format
+msgid "du %(date)s"
+msgstr "بتاريخ %(date)s"
+
+msgid "Note / 20"
+msgstr "العلامة / 20"
+
+msgid "Aucun élève actif dans cette classe."
+msgstr "لا يوجد تلميذ نشط في هذا القسم."
+
+msgid "Enregistrer les notes"
+msgstr "حفظ العلامات"
+
+msgid "Retour"
+msgstr "رجوع"
+
+#, python-format
+msgid "Supprimer %(enseignant_nom)s ?"
+msgstr "هل تريد حذف %(enseignant_nom)s؟"
+
+msgid "Aucun enseignant enregistré."
+msgstr "لا يوجد معلم مسجل."
+
+#, python-format
+msgid "Supprimer %(nom_objet)s ?"
+msgstr "هل تريد حذف %(nom_objet)s؟"
+
+msgid "Cette action est irréversible."
+msgstr "هذا الإجراء نهائي ولا يمكن التراجع عنه."
+
+msgid "Libellé"
+msgstr "المسمى"
+
+msgid "Début"
+msgstr "البداية"
+
+msgid "Fin"
+msgstr "النهاية"
+
+msgid "Active"
+msgstr "نشطة"
+
+msgid "Inactive"
+msgstr "غير نشطة"
+
+msgid "Activer"
+msgstr "تفعيل"
+
+msgid "Aucune année scolaire enregistrée."
+msgstr "لا توجد سنة دراسية مسجلة."
+
+msgid "Année scolaire"
+msgstr "السنة الدراسية"
+
+msgid "active"
+msgstr "نشطة"
+
+msgid "Aucune année scolaire"
+msgstr "لا توجد سنة دراسية"
+
+msgid "Gérer les années scolaires"
+msgstr "إدارة السنوات الدراسية"
+
+msgid ""
+"Aucune année scolaire n'est configurée. Créez-en une pour commencer à gérer "
+"des classes."
+msgstr "لم يتم إعداد أي سنة دراسية بعد. أنشئ واحدة للبدء في إدارة الأقسام."
+
+#, python-format
+msgid "Classes de l'année scolaire %(libelle)s"
+msgstr "أقسام السنة الدراسية %(libelle)s"
+
+msgid "année non active"
+msgstr "سنة غير نشطة"
+
+msgid "Niveau"
+msgstr "المستوى"
+
+msgid "Aucune classe enregistrée pour cette année."
+msgstr "لا يوجد قسم مسجل لهذه السنة."
+
+msgid "Jour"
+msgstr "اليوم"
+
+msgid "Horaire"
+msgstr "التوقيت"
+
+msgid "Aucun créneau enregistré."
+msgstr "لا توجد حصة مسجلة."
+
+msgid "Aucune matière enregistrée."
+msgstr "لا توجد مادة مسجلة."

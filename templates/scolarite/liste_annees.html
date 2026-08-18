@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% trans "Années scolaires" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{% trans "Années scolaires" %}</h2>
+    <a href="{% url 'scolarite:ajouter_annee' %}" class="btn btn-primary">+ {% trans "Ajouter une année scolaire" %}</a>
+</div>
+<div class="card">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>{% trans "Libellé" %}</th><th>{% trans "Début" %}</th><th>{% trans "Fin" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
+        <tbody>
+        {% for annee in annees %}
+        <tr>
+            <td>{{ annee.libelle }}</td>
+            <td>{{ annee.date_debut }}</td>
+            <td>{{ annee.date_fin }}</td>
+            <td>
+                {% if annee.est_active %}
+                <span class="badge bg-success">{% trans "Active" %}</span>
+                {% else %}
+                <span class="badge bg-secondary">{% trans "Inactive" %}</span>
+                {% endif %}
+            </td>
+            <td class="text-end">
+                <a href="{% url 'scolarite:liste_classes' %}?annee={{ annee.pk }}" class="btn btn-sm btn-outline-secondary">{% trans "Classes" %}</a>
+                <a href="{% url 'scolarite:modifier_annee' annee.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Modifier" %}</a>
+                {% if not annee.est_active %}
+                <form method="post" action="{% url 'scolarite:activer_annee' annee.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-success">{% trans "Activer" %}</button>
+                </form>
+                {% endif %}
+                <a href="{% url 'scolarite:supprimer_annee' annee.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Supprimer" %}</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted text-center py-3">{% trans "Aucune année scolaire enregistrée." %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

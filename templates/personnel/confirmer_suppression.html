@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% trans "Confirmer la suppression" %}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% blocktrans with enseignant_nom=enseignant %}Supprimer {{ enseignant_nom }} ?{% endblocktrans %}</h2>
+<p class="text-muted">{% trans "Cette action est irréversible et supprimera également le compte utilisateur associé." %}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">{% trans "Confirmer la suppression" %}</button>
+    <a href="{% url 'personnel:liste' %}" class="btn btn-outline-secondary">{% trans "Annuler" %}</a>
+</form>
+{% endblock %}

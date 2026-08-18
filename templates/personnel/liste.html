@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block titre %}{% trans "Enseignants" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{% trans "Enseignants" %}</h2>
+    <a href="{% url 'personnel:ajouter' %}" class="btn btn-primary">+ {% trans "Ajouter un enseignant" %}</a>
+</div>
+<div class="card">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>{% trans "Matricule" %}</th><th>{% trans "Nom" %}</th><th>{% trans "Matières" %}</th><th>{% trans "Classes" %}</th><th></th></tr></thead>
+        <tbody>
+        {% for enseignant in enseignants %}
+        <tr>
+            <td>{{ enseignant.matricule }}</td>
+            <td>{{ enseignant.utilisateur.get_full_name|default:enseignant.utilisateur.username }}</td>
+            <td>{% for m in enseignant.matieres.all %}<span class="badge bg-info text-dark">{{ m }}</span> {% endfor %}</td>
+            <td>{% for c in enseignant.classes.all %}<span class="badge bg-secondary">{{ c }}</span> {% endfor %}</td>
+            <td class="text-end">
+                <a href="{% url 'personnel:modifier' enseignant.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Modifier" %}</a>
+                <a href="{% url 'personnel:supprimer' enseignant.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Supprimer" %}</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted text-center py-3">{% trans "Aucun enseignant enregistré." %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
