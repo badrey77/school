@@ -40,6 +40,23 @@ python manage.py runserver
 - Suivi des absences (élèves, enseignants, parents, administration)
 - Interface d'administration Django (`/admin/`) pour la gestion rapide des données
 - Interface multilingue français / arabe avec bascule RTL automatique (voir ci-dessous)
+- Gestion des classes par année scolaire (voir ci-dessous)
+
+## Années scolaires
+
+Les classes sont rattachées à une **année scolaire** (`scolarite.AnneeScolaire` :
+libellé, dates de début/fin, statut actif). Une seule année peut être active à
+la fois — l'activer désactive automatiquement les autres.
+
+- La page *Classes* (`/scolarite/classes/`) affiche par défaut les classes de
+  l'année active, avec un sélecteur pour consulter ou préparer une autre année
+  (ex. créer les classes de la rentrée de septembre pendant que l'année en
+  cours est encore active).
+- La page *Années scolaires* (`/scolarite/annees/`) permet de créer, modifier,
+  activer et supprimer les années (la suppression est bloquée tant que des
+  classes y sont rattachées, `on_delete=PROTECT`).
+- `seed_demo` crée deux années : l'année en cours (active) et l'année suivante
+  (à venir, avec une classe déjà préparée pour la rentrée).
 
 ## Internationalisation (français / arabe)
 

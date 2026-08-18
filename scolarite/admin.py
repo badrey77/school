@@ -1,6 +1,12 @@
 from django.contrib import admin
 
-from .models import Classe, EmploiDuTemps, Matiere
+from .models import AnneeScolaire, Classe, EmploiDuTemps, Matiere
+
+
+@admin.register(AnneeScolaire)
+class AnneeScolaireAdmin(admin.ModelAdmin):
+    list_display = ("libelle", "date_debut", "date_fin", "est_active")
+    list_filter = ("est_active",)
 
 
 @admin.register(Classe)

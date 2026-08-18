@@ -2,10 +2,39 @@
 {% load i18n %}
 {% block titre %}{% trans "Classes" %}{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>{% trans "Classes" %}</h2>
-    <a href="{% url 'scolarite:ajouter_classe' %}" class="btn btn-primary">+ {% trans "Ajouter une classe" %}</a>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2 class="mb-0">{% trans "Classes" %}</h2>
+    <div class="d-flex align-items-center gap-2">
+        <form method="get" class="d-flex align-items-center gap-2">
+            <select name="annee" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="{% trans 'Année scolaire' %}">
+                {% for annee in annees %}
+                <option value="{{ annee.pk }}" {% if annee_selectionnee and annee.pk == annee_selectionnee.pk %}selected{% endif %}>
+                    {{ annee.libelle }}{% if annee.est_active %} — {% trans "active" %}{% endif %}
+                </option>
+                {% empty %}
+                <option>{% trans "Aucune année scolaire" %}</option>
+                {% endfor %}
+            </select>
+        </form>
+        <a href="{% url 'scolarite:liste_annees' %}" class="btn btn-outline-secondary btn-sm">{% trans "Gérer les années scolaires" %}</a>
+        <a href="{% url 'scolarite:ajouter_classe' %}" class="btn btn-primary btn-sm">+ {% trans "Ajouter une classe" %}</a>
+    </div>
 </div>
+
+{% if not annee_selectionnee %}
+<div class="alert alert-warning">
+    {% trans "Aucune année scolaire n'est configurée. Créez-en une pour commencer à gérer des classes." %}
+    <a href="{% url 'scolarite:ajouter_annee' %}">{% trans "Ajouter une année scolaire" %}</a>
+</div>
+{% else %}
+<p class="text-muted">
+    {% blocktrans with libelle=annee_selectionnee.libelle %}Classes de l'année scolaire {{ libelle }}{% endblocktrans %}
+    {% if not annee_selectionnee.est_active %}
+    <span class="badge bg-secondary">{% trans "année non active" %}</span>
+    {% endif %}
+</p>
+{% endif %}
+
 <div class="card">
     <table class="table table-hover mb-0">
         <thead><tr><th>{% trans "Nom" %}</th><th>{% trans "Niveau" %}</th><th>{% trans "Année scolaire" %}</th><th></th></tr></thead>
@@ -21,7 +50,7 @@
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="4" class="text-muted text-center py-3">{% trans "Aucune classe enregistrée." %}</td></tr>
+        <tr><td colspan="4" class="text-muted text-center py-3">{% trans "Aucune classe enregistrée pour cette année." %}</td></tr>
         {% endfor %}
         </tbody>
     </table>

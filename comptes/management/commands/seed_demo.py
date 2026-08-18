@@ -8,11 +8,9 @@ from django.db import transaction
 from eleves.models import Absence, Eleve, Parent
 from notes.models import Evaluation, Note
 from personnel.models import Enseignant
-from scolarite.models import Classe, EmploiDuTemps, Matiere
+from scolarite.models import AnneeScolaire, Classe, EmploiDuTemps, Matiere
 
 Utilisateur = get_user_model()
-
-ANNEE = "2025-2026"
 
 
 class Command(BaseCommand):
@@ -27,11 +25,35 @@ class Command(BaseCommand):
             )
             self.stdout.write(self.style.SUCCESS("Superutilisateur 'admin' créé (mot de passe: admin1234)"))
 
+        annee_courante, _ = AnneeScolaire.objects.get_or_create(
+            libelle="2025-2026",
+            defaults={
+                "date_debut": datetime.date(2025, 9, 1),
+                "date_fin": datetime.date(2026, 8, 31),
+                "est_active": True,
+            },
+        )
+        annee_prochaine, _ = AnneeScolaire.objects.get_or_create(
+            libelle="2026-2027",
+            defaults={
+                "date_debut": datetime.date(2026, 9, 1),
+                "date_fin": datetime.date(2027, 8, 31),
+                "est_active": False,
+            },
+        )
+        self.stdout.write(self.style.SUCCESS(
+            f"Années scolaires prêtes : {annee_courante} (active), {annee_prochaine} (à venir)"
+        ))
+
         classe_a, _ = Classe.objects.get_or_create(
-            nom="3ème A", niveau=Classe.Niveau.COLLEGE, annee_scolaire=ANNEE
+            nom="3ème A", niveau=Classe.Niveau.COLLEGE, annee_scolaire=annee_courante
         )
         classe_b, _ = Classe.objects.get_or_create(
-            nom="2nde B", niveau=Classe.Niveau.LYCEE, annee_scolaire=ANNEE
+            nom="2nde B", niveau=Classe.Niveau.LYCEE, annee_scolaire=annee_courante
+        )
+        # Classe déjà préparée pour la rentrée de septembre, avant l'activation de l'année.
+        Classe.objects.get_or_create(
+            nom="3ème A", niveau=Classe.Niveau.COLLEGE, annee_scolaire=annee_prochaine
         )
 
         maths, _ = Matiere.objects.get_or_create(nom="Mathématiques", defaults={"coefficient": 4})

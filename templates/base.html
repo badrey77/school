@@ -35,6 +35,7 @@
                 {% if user.is_superuser or user.role == "admin" %}
                 <li class="nav-item"><a class="nav-link" href="{% url 'eleves:liste' %}">{% trans "Élèves" %}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'personnel:liste' %}">{% trans "Enseignants" %}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'scolarite:liste_annees' %}">{% trans "Années scolaires" %}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'scolarite:liste_classes' %}">{% trans "Classes" %}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'scolarite:liste_matieres' %}">{% trans "Matières" %}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'scolarite:liste_emplois' %}">{% trans "Emplois du temps" %}</a></li>

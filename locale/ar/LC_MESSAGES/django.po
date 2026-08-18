@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 08:28+0000\n"
+"POT-Creation-Date: 2026-08-18 07:11+0000\n"
 "PO-Revision-Date: 2026-08-17 08:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
@@ -288,6 +288,30 @@ msgstr "تعديل بيانات المعلم"
 msgid "Enseignant supprimé."
 msgstr "تم حذف المعلم."
 
+msgid "La date de fin doit être postérieure à la date de début."
+msgstr "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء."
+
+msgid "ex: \"2026-2027\""
+msgstr "مثال: \"2026-2027\""
+
+msgid "libellé"
+msgstr "المسمى"
+
+msgid "date de début"
+msgstr "تاريخ البدء"
+
+msgid "date de fin"
+msgstr "تاريخ الانتهاء"
+
+msgid "année active"
+msgstr "نشطة"
+
+msgid "année scolaire"
+msgstr "السنة الدراسية"
+
+msgid "années scolaires"
+msgstr "السنوات الدراسية"
+
 msgid "Collège"
 msgstr "إعدادية"
 
@@ -296,12 +320,6 @@ msgstr "ثانوية"
 
 msgid "niveau"
 msgstr "المستوى"
-
-msgid "ex: \"2025-2026\""
-msgstr "مثال: \"2025-2026\""
-
-msgid "année scolaire"
-msgstr "السنة الدراسية"
 
 msgid "coefficient"
 msgstr "المعامل"
@@ -338,6 +356,30 @@ msgstr "حصة في الجدول الزمني"
 
 msgid "emplois du temps"
 msgstr "الجداول الزمنية"
+
+msgid "Année scolaire ajoutée avec succès."
+msgstr "تمت إضافة السنة الدراسية بنجاح."
+
+msgid "Ajouter une année scolaire"
+msgstr "إضافة سنة دراسية"
+
+msgid "Année scolaire modifiée avec succès."
+msgstr "تم تعديل السنة الدراسية بنجاح."
+
+msgid "Modifier l'année scolaire"
+msgstr "تعديل السنة الدراسية"
+
+#, python-format
+msgid "L'année scolaire %(annee)s est maintenant active."
+msgstr "أصبحت السنة الدراسية %(annee)s نشطة الآن."
+
+msgid "Année scolaire supprimée."
+msgstr "تم حذف السنة الدراسية."
+
+#, python-format
+msgid ""
+"Impossible de supprimer %(annee)s : des classes lui sont encore rattachées."
+msgstr "تعذر حذف %(annee)s: لا تزال هناك أقسام مرتبطة بها."
 
 msgid "Classe ajoutée avec succès."
 msgstr "تمت إضافة القسم بنجاح."
@@ -392,6 +434,9 @@ msgstr "التلاميذ"
 
 msgid "Enseignants"
 msgstr "المعلمون"
+
+msgid "Années scolaires"
+msgstr "السنوات الدراسية"
 
 msgid "Classes"
 msgstr "الأقسام"
@@ -627,14 +672,56 @@ msgstr "هل تريد حذف %(nom_objet)s؟"
 msgid "Cette action est irréversible."
 msgstr "هذا الإجراء نهائي ولا يمكن التراجع عنه."
 
-msgid "Niveau"
-msgstr "المستوى"
+msgid "Libellé"
+msgstr "المسمى"
+
+msgid "Début"
+msgstr "البداية"
+
+msgid "Fin"
+msgstr "النهاية"
+
+msgid "Active"
+msgstr "نشطة"
+
+msgid "Inactive"
+msgstr "غير نشطة"
+
+msgid "Activer"
+msgstr "تفعيل"
+
+msgid "Aucune année scolaire enregistrée."
+msgstr "لا توجد سنة دراسية مسجلة."
 
 msgid "Année scolaire"
 msgstr "السنة الدراسية"
 
-msgid "Aucune classe enregistrée."
-msgstr "لا يوجد قسم مسجل."
+msgid "active"
+msgstr "نشطة"
+
+msgid "Aucune année scolaire"
+msgstr "لا توجد سنة دراسية"
+
+msgid "Gérer les années scolaires"
+msgstr "إدارة السنوات الدراسية"
+
+msgid ""
+"Aucune année scolaire n'est configurée. Créez-en une pour commencer à gérer "
+"des classes."
+msgstr "لم يتم إعداد أي سنة دراسية بعد. أنشئ واحدة للبدء في إدارة الأقسام."
+
+#, python-format
+msgid "Classes de l'année scolaire %(libelle)s"
+msgstr "أقسام السنة الدراسية %(libelle)s"
+
+msgid "année non active"
+msgstr "سنة غير نشطة"
+
+msgid "Niveau"
+msgstr "المستوى"
+
+msgid "Aucune classe enregistrée pour cette année."
+msgstr "لا يوجد قسم مسجل لهذه السنة."
 
 msgid "Jour"
 msgstr "اليوم"

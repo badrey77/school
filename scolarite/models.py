@@ -1,5 +1,36 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+
+
+class AnneeScolaire(models.Model):
+    libelle = models.CharField(
+        max_length=9, unique=True, help_text=_('ex: "2026-2027"'), verbose_name=_("libellé")
+    )
+    date_debut = models.DateField(verbose_name=_("date de début"))
+    date_fin = models.DateField(verbose_name=_("date de fin"))
+    est_active = models.BooleanField(default=False, verbose_name=_("année active"))
+
+    class Meta:
+        ordering = ["-date_debut"]
+        verbose_name = _("année scolaire")
+        verbose_name_plural = _("années scolaires")
+
+    def __str__(self):
+        return self.libelle
+
+    def clean(self):
+        if self.date_debut and self.date_fin and self.date_fin <= self.date_debut:
+            raise ValidationError(_("La date de fin doit être postérieure à la date de début."))
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.est_active:
+            AnneeScolaire.objects.exclude(pk=self.pk).update(est_active=False)
+
+    @classmethod
+    def actuelle(cls):
+        return cls.objects.filter(est_active=True).first()
 
 
 class Classe(models.Model):
@@ -9,12 +40,13 @@ class Classe(models.Model):
 
     nom = models.CharField(max_length=50, verbose_name=_("nom"))
     niveau = models.CharField(max_length=20, choices=Niveau.choices, verbose_name=_("niveau"))
-    annee_scolaire = models.CharField(
-        max_length=9, help_text=_('ex: "2025-2026"'), verbose_name=_("année scolaire")
+    annee_scolaire = models.ForeignKey(
+        AnneeScolaire, on_delete=models.PROTECT, related_name="classes",
+        verbose_name=_("année scolaire"),
     )
 
     class Meta:
-        ordering = ["annee_scolaire", "niveau", "nom"]
+        ordering = ["-annee_scolaire__date_debut", "niveau", "nom"]
         unique_together = ("nom", "annee_scolaire")
         verbose_name = _("classe")
         verbose_name_plural = _("classes")

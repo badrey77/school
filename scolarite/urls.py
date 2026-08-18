@@ -5,6 +5,11 @@ from . import views
 app_name = "scolarite"
 
 urlpatterns = [
+    path("annees/", views.liste_annees, name="liste_annees"),
+    path("annees/ajouter/", views.ajouter_annee, name="ajouter_annee"),
+    path("annees/<int:pk>/modifier/", views.modifier_annee, name="modifier_annee"),
+    path("annees/<int:pk>/activer/", views.activer_annee, name="activer_annee"),
+    path("annees/<int:pk>/supprimer/", views.supprimer_annee, name="supprimer_annee"),
     path("classes/", views.liste_classes, name="liste_classes"),
     path("classes/ajouter/", views.ajouter_classe, name="ajouter_classe"),
     path("classes/<int:pk>/modifier/", views.modifier_classe, name="modifier_classe"),
